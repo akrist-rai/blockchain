@@ -8,15 +8,15 @@ import "fmt"
 
 
 type Block struct{
-	Timestamp 				int64
-	Date 						[]byte
-	PrevBLockHash		[]byte
+	Timestamp 					int64
+	Data 						[]byte
+	PrevBlockHash				[]byte
 	Hash 						[]byte
 }
 
 func (b *Block) SetHash() {
 	timestamp := []byte(strconv.FormatInt(b.Timestamp , 10))
-	header := bytes.Join([][]byte{b.PrevBLockHash, b.Date, timestamp},[]byte{})
+	header := bytes.Join([][]byte{b.PrevBlockHash, b.Data, timestamp},[]byte{})
 	hash :=sha256.Sum256(header)
 
 	b.Hash = hash[:]
