@@ -1,6 +1,9 @@
 package blockchain
 
-import "fmt"
+import "strconv"
+import "bytes"
+import "crypto/sha256"
+
 
 type Block struct{
 	Timestamp 				int64
@@ -10,8 +13,8 @@ type Block struct{
 }
 
 func (b *Block) SetHash() {
-	timestamp := []byte(strconv.FormatInt(b.timestamp , 10))
-	header := bytes.join([][]byte{b.PrevBLockHash, b.date, timestamp},[]byte{})
+	timestamp := []byte(strconv.FormatInt(b.Timestamp , 10))
+	header := bytes.Join([][]byte{b.PrevBLockHash, b.Date, timestamp},[]byte{})
 	hash :=sha256.Sum256(header)
 
 	b.Hash = hash[:]
