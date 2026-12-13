@@ -1,4 +1,4 @@
-package blockchain
+package main
 
 import "strconv"
 import "bytes"
