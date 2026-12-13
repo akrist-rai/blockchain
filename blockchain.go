@@ -4,6 +4,7 @@ import "strconv"
 import "bytes"
 import "crypto/sha256"
 import "time"
+import "fmt"
 
 
 type Block struct{
@@ -39,5 +40,23 @@ func (bc *Blockchain) AddBlock(data string) {
 }
 
 
+func NewGenesisBlock() *Block {
+	return NewBlock("Genesis Block", []byte{})
+}
+func NewBlockchain() *Blockchain {
+	return &Blockchain{[]*Block{NewGenesisBlock()}}
+}
 
+func main() {
+	bc := NewBlockchain()
 
+	bc.AddBlock("Send 1 BTC to akrist")
+	bc.AddBlock("Send 2 more BTC to akrist")
+
+	for _, block := range bc.blocks {
+		fmt.Printf("Prev. hash: %x\n", block.PrevBlockHash)
+		fmt.Printf("Data: %s\n", block.Data)
+		fmt.Printf("Hash: %x\n", block.Hash)
+		fmt.Println()
+	}
+}
