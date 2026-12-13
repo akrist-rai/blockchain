@@ -19,6 +19,14 @@ func (b *Block) SetHash() {
 
 	b.Hash = hash[:]
 }
+func newblock(data string , PrevBLockHash []byte) *block{
+
+	block := &Block[time.now().Unix(), []byte(data), PrevBLockHash, []byte{}]
+	block.SetHash
+	return block
+
+}
+
 
 
 
